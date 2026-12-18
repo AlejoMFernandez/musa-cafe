@@ -1,0 +1,956 @@
+{
+ "$schema": "./docs/cliente.schema.json",
+ "id": "musa-cafe",
+ "nombre": "MÜSA · Café de especialidad",
+ "pais": "AR",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "5491135853670",
+ "instagram": "_musacafe",
+ "prefijoPedido": "MU",
+ "supabase": {
+  "url": "",
+  "anonKey": ""
+ },
+ "marca": {
+  "logo": "img/logo.svg",
+  "logoPanel": "img/logo-crema.svg",
+  "logoClaro": "img/logo-crema.svg",
+  "isotipo": "img/isotipo.svg",
+  "colores": {
+   "fondo": "#EFEAE2",
+   "superficie": "#FBF9F5",
+   "texto": "#1F1B2E",
+   "primario": "#2616CE",
+   "acento": "#B4694E",
+   "borde": "#D9D2C6"
+  },
+  "fuentes": {
+   "titulos": "'Fraunces', Georgia, serif",
+   "texto": "'Montserrat', system-ui, sans-serif",
+   "googleFonts": ""
+  },
+  "estilo": {
+   "forma": "recta",
+   "sombra": "suave",
+   "borde": "1px",
+   "mayusculas": false
+  }
+ },
+ "modulos": {
+  "carta": true,
+  "carrito": true,
+  "reservas": false,
+  "admin": true
+ },
+ "horarios": {
+  "lun": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "mar": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "mie": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "jue": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "vie": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "sab": [
+   [
+    "08:00",
+    "20:00"
+   ]
+  ],
+  "dom": []
+ },
+ "pedidos": {
+  "salidas": [
+   "whatsapp",
+   "mercadopago"
+  ],
+  "tipos": [
+   "retiro"
+  ],
+  "envio": 0,
+  "minimo": 0,
+  "retiroHoy": {
+   "cadaMin": 15,
+   "prepMin": 10,
+   "asap": true
+  }
+ },
+ "pagos": {
+  "mercadopago": {
+   "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+   "modo": "sandbox"
+  }
+ },
+ "direccion": "Av. del Libertador 7328, Núñez, CABA",
+ "carta": {
+  "categorias": [
+   {
+    "id": "cafe",
+    "nombre": "Café"
+   },
+   {
+    "id": "frios",
+    "nombre": "Fríos y otros"
+   },
+   {
+    "id": "dulce",
+    "nombre": "Dulce"
+   },
+   {
+    "id": "singluten",
+    "nombre": "Sin gluten"
+   },
+   {
+    "id": "salado",
+    "nombre": "Salado"
+   },
+   {
+    "id": "promos",
+    "nombre": "Promos"
+   }
+  ],
+  "productos": [
+   {
+    "id": "espresso",
+    "categoria": "cafe",
+    "nombre": "Espresso",
+    "descripcion": "Corto y intenso, en taza de cerámica.",
+    "precio": 3200,
+    "foto": "img/c-barra.webp"
+   },
+   {
+    "id": "cortado",
+    "categoria": "cafe",
+    "nombre": "Cortado",
+    "descripcion": "Espresso con un toque de leche texturizada.",
+    "precio": 3600,
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal",
+        "precio": 900
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "flatwhite",
+    "categoria": "cafe",
+    "nombre": "Flat white",
+    "descripcion": "Doble espresso y leche sedosa, con latte art.",
+    "precio": 4800,
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "etiquetas": [
+     "casa"
+    ],
+    "foto": "img/flatwhite-640.webp"
+   },
+   {
+    "id": "latte",
+    "categoria": "cafe",
+    "nombre": "Latte",
+    "descripcion": "Más leche, más suave.",
+    "precio": 5000,
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal",
+        "precio": 900
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "filtrado",
+    "categoria": "cafe",
+    "nombre": "Filtrado",
+    "descripcion": "Café de especialidad por método.",
+    "precio": 5800,
+    "opciones": [
+     {
+      "id": "metodo",
+      "nombre": "Método",
+      "valores": [
+       {
+        "id": "v60",
+        "nombre": "V60"
+       },
+       {
+        "id": "prensa",
+        "nombre": "Prensa francesa"
+       },
+       {
+        "id": "aeropress",
+        "nombre": "Aeropress"
+       }
+      ]
+     }
+    ],
+    "foto": "img/filtrado-640.webp"
+   },
+   {
+    "id": "espresso-tonic",
+    "categoria": "frios",
+    "nombre": "Espresso tonic",
+    "descripcion": "Espresso sobre tónica y hielo.",
+    "precio": 6500,
+    "etiquetas": [
+     "casa"
+    ],
+    "foto": "img/tonic-640.webp"
+   },
+   {
+    "id": "boreal-tonic",
+    "categoria": "frios",
+    "nombre": "Boreal tonic",
+    "descripcion": "Mocktail de la casa con tónica.",
+    "precio": 6500
+   },
+   {
+    "id": "citrus-fizz",
+    "categoria": "frios",
+    "nombre": "Citrus fizz",
+    "descripcion": "Cítricos, burbujas y hielo.",
+    "precio": 6200
+   },
+   {
+    "id": "matcha",
+    "categoria": "frios",
+    "nombre": "Matcha latte",
+    "descripcion": "Matcha batido a mano, frío o caliente.",
+    "precio": 6200,
+    "opciones": [
+     {
+      "id": "temp",
+      "nombre": "Temperatura",
+      "valores": [
+       {
+        "id": "frio",
+        "nombre": "Frío"
+       },
+       {
+        "id": "caliente",
+        "nombre": "Caliente"
+       }
+      ]
+     },
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "vegetal",
+        "nombre": "Vegetal",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "foto": "img/matcha-640.webp"
+   },
+   {
+    "id": "te",
+    "categoria": "frios",
+    "nombre": "Té en hebras",
+    "descripcion": "En tetera, para varias tazas.",
+    "precio": 4500,
+    "foto": "img/te-640.webp"
+   },
+   {
+    "id": "budin",
+    "categoria": "dulce",
+    "nombre": "Budín",
+    "descripcion": "Porción de budín de la casa.",
+    "precio": 3800,
+    "opciones": [
+     {
+      "id": "sabor",
+      "nombre": "Sabor",
+      "valores": [
+       {
+        "id": "limon",
+        "nombre": "Limón"
+       },
+       {
+        "id": "choco-banana",
+        "nombre": "Chocolate, banana y nuez"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cookie",
+    "categoria": "dulce",
+    "nombre": "Cookie",
+    "descripcion": "Hechas acá, grandes y blanditas.",
+    "precio": 3500,
+    "opciones": [
+     {
+      "id": "sabor",
+      "nombre": "Sabor",
+      "valores": [
+       {
+        "id": "avellana",
+        "nombre": "Avellana y choco amargo"
+       },
+       {
+        "id": "choco-oliva",
+        "nombre": "Choco oliva (vegana)"
+       },
+       {
+        "id": "nuez",
+        "nombre": "Nuez y chocolate blanco"
+       },
+       {
+        "id": "toffee",
+        "nombre": "Caramel toffee"
+       },
+       {
+        "id": "tiramisu",
+        "nombre": "Tiramisú"
+       }
+      ]
+     }
+    ],
+    "etiquetas": [
+     "casa"
+    ],
+    "foto": "img/c-dulce.webp"
+   },
+   {
+    "id": "roll",
+    "categoria": "dulce",
+    "nombre": "Cinnamon roll",
+    "descripcion": "Masa enrollada con canela y glaseado.",
+    "precio": 4800,
+    "opciones": [
+     {
+      "id": "sabor",
+      "nombre": "Sabor",
+      "valores": [
+       {
+        "id": "clasico",
+        "nombre": "Clásico"
+       },
+       {
+        "id": "nutella-pistacho",
+        "nombre": "Nutella y pistacho"
+       }
+      ]
+     }
+    ],
+    "foto": "img/flatwhite-640.webp"
+   },
+   {
+    "id": "medialuna",
+    "categoria": "dulce",
+    "nombre": "Medialuna de jamón y queso",
+    "descripcion": "",
+    "precio": 4200
+   },
+   {
+    "id": "yogur",
+    "categoria": "dulce",
+    "nombre": "Yogur con granola",
+    "descripcion": "Con frutas de estación.",
+    "precio": 6500
+   },
+   {
+    "id": "brownie",
+    "categoria": "dulce",
+    "nombre": "Brownie",
+    "descripcion": "De chocolate y nuez.",
+    "precio": 4200
+   },
+   {
+    "id": "five-minutes",
+    "categoria": "dulce",
+    "nombre": "Five minutes",
+    "descripcion": "Pudding de chocolate tibio con helado de crema y salsa de café.",
+    "precio": 7500,
+    "etiquetas": [
+     "casa"
+    ]
+   },
+   {
+    "id": "cookie-sg",
+    "categoria": "singluten",
+    "nombre": "Cookie sin TACC",
+    "descripcion": "",
+    "precio": 3800,
+    "opciones": [
+     {
+      "id": "sabor",
+      "nombre": "Sabor",
+      "valores": [
+       {
+        "id": "red-velvet",
+        "nombre": "Red velvet"
+       },
+       {
+        "id": "avellana",
+        "nombre": "Avellana"
+       },
+       {
+        "id": "limon",
+        "nombre": "Limón"
+       },
+       {
+        "id": "pistacho-oreo",
+        "nombre": "Pistacho y Oreo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "alfajor-sg",
+    "categoria": "singluten",
+    "nombre": "Alfajor sin TACC",
+    "descripcion": "",
+    "precio": 3900,
+    "opciones": [
+     {
+      "id": "sabor",
+      "nombre": "Sabor",
+      "valores": [
+       {
+        "id": "lemon-pie",
+        "nombre": "Lemon pie"
+       },
+       {
+        "id": "cacao",
+        "nombre": "60 % cacao"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chipa",
+    "categoria": "salado",
+    "nombre": "Chipá",
+    "descripcion": "Sin gluten.",
+    "precio": 3000,
+    "etiquetas": [
+     "veggie"
+    ]
+   },
+   {
+    "id": "chipan",
+    "categoria": "salado",
+    "nombre": "Chipán relleno",
+    "descripcion": "Sin gluten.",
+    "precio": 5500,
+    "opciones": [
+     {
+      "id": "relleno",
+      "nombre": "Relleno",
+      "valores": [
+       {
+        "id": "jyq",
+        "nombre": "Jamón y queso"
+       },
+       {
+        "id": "caprese",
+        "nombre": "Caprese"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tostado",
+    "categoria": "salado",
+    "nombre": "Tostado",
+    "descripcion": "",
+    "precio": 7500,
+    "opciones": [
+     {
+      "id": "relleno",
+      "nombre": "Relleno",
+      "valores": [
+       {
+        "id": "jyq",
+        "nombre": "Jamón y queso"
+       },
+       {
+        "id": "caprese",
+        "nombre": "Caprese"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "croissant",
+    "categoria": "salado",
+    "nombre": "Croissant relleno",
+    "descripcion": "",
+    "precio": 7800,
+    "opciones": [
+     {
+      "id": "relleno",
+      "nombre": "Relleno",
+      "valores": [
+       {
+        "id": "jyq",
+        "nombre": "Jamón y queso"
+       },
+       {
+        "id": "caprese",
+        "nombre": "Caprese"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "toston",
+    "categoria": "salado",
+    "nombre": "Tostón de palta",
+    "descripcion": "Tomate y huevo, con un twist de limón y semillas.",
+    "precio": 9800,
+    "etiquetas": [
+     "casa"
+    ],
+    "foto": "img/c-salado.webp"
+   },
+   {
+    "id": "roll-panceta",
+    "categoria": "salado",
+    "nombre": "Roll de panceta y queso",
+    "descripcion": "",
+    "precio": 6000
+   },
+   {
+    "id": "full-brunch",
+    "categoria": "promos",
+    "nombre": "Full brunch para 2 o 3",
+    "descripcion": "2 salados, 2 dulces, 2 bebidas calientes y 2 frías.",
+    "precio": 32000,
+    "etiquetas": [
+     "casa"
+    ],
+    "opciones": [
+     {
+      "id": "salado1",
+      "nombre": "Salado 1",
+      "valores": [
+       {
+        "id": "chipan-jyq",
+        "nombre": "Chipán jamón y queso"
+       },
+       {
+        "id": "chipan-cap",
+        "nombre": "Chipán caprese"
+       },
+       {
+        "id": "tostado-jyq",
+        "nombre": "Tostado jamón y queso"
+       },
+       {
+        "id": "tostado-cap",
+        "nombre": "Tostado caprese"
+       },
+       {
+        "id": "croissant-jyq",
+        "nombre": "Croissant jamón y queso"
+       },
+       {
+        "id": "roll-panceta",
+        "nombre": "Roll de panceta y queso"
+       }
+      ]
+     },
+     {
+      "id": "salado2",
+      "nombre": "Salado 2",
+      "valores": [
+       {
+        "id": "chipan-jyq",
+        "nombre": "Chipán jamón y queso"
+       },
+       {
+        "id": "chipan-cap",
+        "nombre": "Chipán caprese"
+       },
+       {
+        "id": "tostado-jyq",
+        "nombre": "Tostado jamón y queso"
+       },
+       {
+        "id": "tostado-cap",
+        "nombre": "Tostado caprese"
+       },
+       {
+        "id": "croissant-jyq",
+        "nombre": "Croissant jamón y queso"
+       },
+       {
+        "id": "roll-panceta",
+        "nombre": "Roll de panceta y queso"
+       }
+      ]
+     },
+     {
+      "id": "dulce1",
+      "nombre": "Dulce 1",
+      "valores": [
+       {
+        "id": "cookie",
+        "nombre": "Cookie"
+       },
+       {
+        "id": "budin",
+        "nombre": "Budín"
+       },
+       {
+        "id": "roll",
+        "nombre": "Cinnamon roll"
+       },
+       {
+        "id": "brownie",
+        "nombre": "Brownie"
+       },
+       {
+        "id": "alfajor-sg",
+        "nombre": "Alfajor sin TACC"
+       }
+      ]
+     },
+     {
+      "id": "dulce2",
+      "nombre": "Dulce 2",
+      "valores": [
+       {
+        "id": "cookie",
+        "nombre": "Cookie"
+       },
+       {
+        "id": "budin",
+        "nombre": "Budín"
+       },
+       {
+        "id": "roll",
+        "nombre": "Cinnamon roll"
+       },
+       {
+        "id": "brownie",
+        "nombre": "Brownie"
+       },
+       {
+        "id": "alfajor-sg",
+        "nombre": "Alfajor sin TACC"
+       }
+      ]
+     },
+     {
+      "id": "caliente1",
+      "nombre": "Caliente 1",
+      "valores": [
+       {
+        "id": "flatwhite",
+        "nombre": "Flat white"
+       },
+       {
+        "id": "latte",
+        "nombre": "Latte"
+       },
+       {
+        "id": "filtrado",
+        "nombre": "Filtrado V60"
+       },
+       {
+        "id": "te",
+        "nombre": "Té en hebras"
+       }
+      ]
+     },
+     {
+      "id": "caliente2",
+      "nombre": "Caliente 2",
+      "valores": [
+       {
+        "id": "flatwhite",
+        "nombre": "Flat white"
+       },
+       {
+        "id": "latte",
+        "nombre": "Latte"
+       },
+       {
+        "id": "filtrado",
+        "nombre": "Filtrado V60"
+       },
+       {
+        "id": "te",
+        "nombre": "Té en hebras"
+       }
+      ]
+     },
+     {
+      "id": "fria1",
+      "nombre": "Fría 1",
+      "valores": [
+       {
+        "id": "espresso-tonic",
+        "nombre": "Espresso tonic"
+       },
+       {
+        "id": "boreal",
+        "nombre": "Boreal tonic"
+       },
+       {
+        "id": "citrus",
+        "nombre": "Citrus fizz"
+       },
+       {
+        "id": "matcha",
+        "nombre": "Matcha frío"
+       }
+      ]
+     },
+     {
+      "id": "fria2",
+      "nombre": "Fría 2",
+      "valores": [
+       {
+        "id": "espresso-tonic",
+        "nombre": "Espresso tonic"
+       },
+       {
+        "id": "boreal",
+        "nombre": "Boreal tonic"
+       },
+       {
+        "id": "citrus",
+        "nombre": "Citrus fizz"
+       },
+       {
+        "id": "matcha",
+        "nombre": "Matcha frío"
+       }
+      ]
+     }
+    ],
+    "foto": "img/brunch-640.webp"
+   },
+   {
+    "id": "petit-brunch",
+    "categoria": "promos",
+    "nombre": "Petit brunch para 2",
+    "descripcion": "1 salado, 1 dulce y 2 bebidas.",
+    "precio": 18500,
+    "opciones": [
+     {
+      "id": "salado1",
+      "nombre": "Salado",
+      "valores": [
+       {
+        "id": "chipan-jyq",
+        "nombre": "Chipán jamón y queso"
+       },
+       {
+        "id": "chipan-cap",
+        "nombre": "Chipán caprese"
+       },
+       {
+        "id": "tostado-jyq",
+        "nombre": "Tostado jamón y queso"
+       },
+       {
+        "id": "tostado-cap",
+        "nombre": "Tostado caprese"
+       },
+       {
+        "id": "croissant-jyq",
+        "nombre": "Croissant jamón y queso"
+       },
+       {
+        "id": "roll-panceta",
+        "nombre": "Roll de panceta y queso"
+       }
+      ]
+     },
+     {
+      "id": "dulce1",
+      "nombre": "Dulce",
+      "valores": [
+       {
+        "id": "cookie",
+        "nombre": "Cookie"
+       },
+       {
+        "id": "budin",
+        "nombre": "Budín"
+       },
+       {
+        "id": "roll",
+        "nombre": "Cinnamon roll"
+       },
+       {
+        "id": "brownie",
+        "nombre": "Brownie"
+       },
+       {
+        "id": "alfajor-sg",
+        "nombre": "Alfajor sin TACC"
+       }
+      ]
+     },
+     {
+      "id": "bebida1",
+      "nombre": "Bebida 1",
+      "valores": [
+       {
+        "id": "flatwhite",
+        "nombre": "Flat white"
+       },
+       {
+        "id": "latte",
+        "nombre": "Latte"
+       },
+       {
+        "id": "filtrado",
+        "nombre": "Filtrado V60"
+       },
+       {
+        "id": "te",
+        "nombre": "Té en hebras"
+       },
+       {
+        "id": "espresso-tonic",
+        "nombre": "Espresso tonic"
+       },
+       {
+        "id": "boreal",
+        "nombre": "Boreal tonic"
+       },
+       {
+        "id": "citrus",
+        "nombre": "Citrus fizz"
+       },
+       {
+        "id": "matcha",
+        "nombre": "Matcha frío"
+       }
+      ]
+     },
+     {
+      "id": "bebida2",
+      "nombre": "Bebida 2",
+      "valores": [
+       {
+        "id": "flatwhite",
+        "nombre": "Flat white"
+       },
+       {
+        "id": "latte",
+        "nombre": "Latte"
+       },
+       {
+        "id": "filtrado",
+        "nombre": "Filtrado V60"
+       },
+       {
+        "id": "te",
+        "nombre": "Té en hebras"
+       },
+       {
+        "id": "espresso-tonic",
+        "nombre": "Espresso tonic"
+       },
+       {
+        "id": "boreal",
+        "nombre": "Boreal tonic"
+       },
+       {
+        "id": "citrus",
+        "nombre": "Citrus fizz"
+       },
+       {
+        "id": "matcha",
+        "nombre": "Matcha frío"
+       }
+      ]
+     }
+    ],
+    "foto": "img/c-promos.webp"
+   },
+   {
+    "id": "cafe-medialuna",
+    "categoria": "promos",
+    "nombre": "Café con leche + medialuna",
+    "descripcion": "El clásico de la mañana.",
+    "precio": 6500
+   }
+  ]
+ },
+ "textos": {
+  "verPedido": "Tu bandeja",
+  "tuPedido": "Tu bandeja"
+ }
+}
